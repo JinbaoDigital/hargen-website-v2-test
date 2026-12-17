@@ -421,6 +421,8 @@ summary:before,summary:after{top:47%;width:1.35vw;height:1.5px}
 
 /* English pages have their own type settings, separate from the Chinese ones:
    Latin spacing, tighter leading, balanced line breaks. Sizes and the page grid stay shared. */
+@keyframes focus-shift{from{filter:blur(3vw);transform:scale(1.2)}to{filter:none;transform:scale(1.06)}}
+@media(min-width:761px){.science .hero img{transform:scale(1.06);transform-origin:100% 30%;animation-name:focus-shift}}
 html[lang=en] body{letter-spacing:0;line-height:1.5;font-kerning:normal}
 html[lang=en] h1{letter-spacing:-.018em;line-height:1.08}
 html[lang=en] h2{letter-spacing:-.012em;line-height:1.16}
