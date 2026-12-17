@@ -12,6 +12,10 @@ document.addEventListener('keydown', e => {
     document.body.classList.remove('play');
   }
 });
+const bar = document.querySelector('header');
+function stick() { bar.classList.toggle('stuck', window.scrollY > 40); }
+stick();
+window.addEventListener('scroll', stick, {passive: true});
 const language = document.querySelector('.lang');
 function syncLanguage() { language.hash = location.hash; }
 syncLanguage();
@@ -31,7 +35,7 @@ if (document.querySelector('.opening') && !location.hash) {
   }
 }
 const tabs = all('.tabs button');
-const pictures = all('.ranges img');
+const pictures = all('.ranges picture');
 tabs.forEach((tab,i) => {
   function select() {
     tabs.forEach((item,j) => {
@@ -55,3 +59,23 @@ const reveal = new IntersectionObserver(entries => {
   }
 }, {threshold:.15});
 all('.path, #service').forEach(section => reveal.observe(section));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(item, open) {
+  const box = item.querySelector('.answer');
+  item.classList.toggle('on', open);
+  if (still) { item.open = open; return; }
+  const from = item.open ? box.getBoundingClientRect().height : 0;
+  box.getAnimations().forEach(a => a.cancel());
+  item.open = true;
+  const to = open ? box.scrollHeight : 0;
+  const run = box.animate({height: [from + 'px', to + 'px'], opacity: [open ? 0 : 1, open ? 1 : 0]}, {duration: 450, easing: 'cubic-bezier(.3,0,.15,1)'});
+  run.onfinish = () => { if (!item.classList.contains('on')) item.open = false; };
+}
+all('details').forEach(item => {
+  item.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    const open = !item.classList.contains('on');
+    if (open) all('details.on').forEach(other => slide(other, false));
+    slide(item, open);
+  });
+});
