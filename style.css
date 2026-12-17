@@ -15,11 +15,11 @@ h3,summary{font-size:1.5vw;line-height:1.5}
 h2 span{opacity:.65}
 section{padding:var(--pad) 0 7.5vw}
 section:has(+section:not([class*="teal"])):not(.grey,.space,.path,.teal,.range){padding-bottom:3vw}
-header{position:fixed;z-index:5;top:0;width:100%;color:white;font-size:max(13px,1.05vw);transition:background-color .35s,box-shadow .35s}
+header{position:fixed;z-index:5;top:0;width:100%;color:white;font-size:max(13px,1.05vw);transition:background-color .35s}
 header .wrap{transition:height .35s}
-header.stuck{background:#346375f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 #ffffff24}
+header.stuck{background:#346375f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 header.stuck .wrap{height:3.9vw}
-.play header.stuck{background:none;box-shadow:none;backdrop-filter:none}
+.play header.stuck{background:none;backdrop-filter:none}
 header .wrap,nav,.pair,.steps,.nodes,.tabs,.lead,.stats .wrap{display:flex;align-items:center;justify-content:space-between}
 header .wrap{height:6vw}
 header img{width:8.5vw}
@@ -67,12 +67,13 @@ nav a:hover,footer a:hover{color:white;text-decoration:underline;text-underline-
 @keyframes he{0%{opacity:0;transform:translateX(-230%)}30%{opacity:1}100%{transform:none}}
 @keyframes kou{0%{opacity:0;transform:translateX(200%)}30%{opacity:1}100%{transform:none}}
 @keyframes line{0%{transform:scaleY(0)}13%,25%{transform:none;inset:0 46.668% 0 46.665%}54%,60%{inset:calc(50% - 49svh) 46.668% calc(50% - 51svh) 46.665%}100%{inset:calc(50% - 49svh) calc(50% - 50vw) calc(50% - 51svh) calc(50% - 50vw)}}
-.stats{padding:2.5vw 0;background:url(assets/hero1.webp) center 58%/cover}
+.stats{padding:2.5vw 0;background:#4b7586 url(assets/hero1.webp) center 58%/cover}
 .stats .wrap{padding:2.5vw 0;background:#345b6e66;backdrop-filter:blur(1.6vw);align-items:stretch}
 .stats .wrap div{width:20%;padding:0 1.8vw;font-size:max(11px,.91vw)}
 .stats .wrap div+div{border-left:1px solid}
 strong{display:block;font-weight:400;letter-spacing:0;line-height:1.1}
 .stats strong{font-size:4.05vw;margin-bottom:1.7vw;white-space:nowrap}
+.stats strong span{font-size:.42em;margin-left:.06em}
 .path{background:var(--blue)}
 .path h2 span{color:#c8e5e7;opacity:1}
 .plot{width:100%;fill:none;stroke:white;overflow:visible}
@@ -91,7 +92,7 @@ strong{display:block;font-weight:400;letter-spacing:0;line-height:1.1}
 .nodes,.steps{margin-top:1.4vw;font-size:max(12px,1.06vw)}
 .nodes>div{width:14.7%}
 .nodes h3,.steps h3{font-size:max(14px,1.27vw);margin:.6vw 0}
-.nodes small{font-size:inherit;color:white}
+.nodes small{font-size:inherit;color:var(--ink)}
 .nodes b{font-weight:400;color:white}
 .teal{background:var(--teal)}
 .outline{position:absolute;top:0;right:0;border:1px solid;min-width:10.3vw;text-align:center;padding:.45em 1.25em;font-size:max(12px,1vw);transition:.3s}
@@ -124,9 +125,9 @@ strong{display:block;font-weight:400;letter-spacing:0;line-height:1.1}
 .track{margin-top:3.6vw;animation:slide 65s linear infinite}
 .track img{width:auto;height:33.3vw;margin-right:2.1vw}
 @keyframes slide{to{transform:translateX(-50%)}}
-.water{background:url(assets/contact.webp) center/cover;padding-bottom:5vw}
+.water{background:#2c4f61 url(assets/contact.webp) center/cover;padding-bottom:5vw}
 .pair{justify-content:start;gap:5vw}
-footer{background:#2c3137;padding:5vw 0;font-size:max(11px,.87vw);line-height:1.95;color:#a5bbc3}
+footer{background:#2c3137;box-shadow:0 -1px 0 #2c3137;position:relative;padding:5vw 0;font-size:max(11px,.87vw);line-height:1.95;color:#a5bbc3}
 .brand,.columns,.fine,.socials{display:grid;grid-template-columns:repeat(5,1fr);column-gap:1vw;align-items:start}
 .brand>a{grid-column:span 2}
 .brand>div{grid-column:3/-1}
@@ -152,6 +153,8 @@ td:first-child{width:34%}
 #social td:nth-child(-n+2){width:17%}
 .catalog{row-gap:6vw}
 .product{align-self:start}
+.bar{font-style:normal}
+br.m{display:none}
 .product span{display:block;position:relative;margin-bottom:.7vw}
 .product img+img{position:absolute;inset:0;opacity:0;transition:opacity .45s}
 .product[aria-pressed=true] img+img, .product:focus-visible img+img{opacity:1}
@@ -234,7 +237,8 @@ h1{font-size:9.2vw}h2{font-size:6vw;margin-bottom:7vw}h3,summary{font-size:4.2vw
 .plot .axis{font-size:44px}
 .plot g{transform:scale(2.4)}
 .water{background-position:64%}
-br.d{display:none}
+br.d,.bar{display:none}
+br.m{display:inline}
 .space h2 span,.teal h2 span{display:block;font-size:4.4vw}
 .track{margin-top:6vw}
 .track img{height:50vw}
@@ -414,3 +418,10 @@ summary:before,summary:after{top:47%;width:1.35vw;height:1.5px}
 .contact main>section{padding-bottom:6.2vw}
 .map{margin-top:6.15vw}
 }
+
+/* English pages: the spacing set for Chinese made Latin headings and text look looser than the menu.
+   Text runs at the font's own spacing, large headings slightly tighter; the small menu and footer keep theirs. */
+html[lang=en] body{letter-spacing:0}
+html[lang=en] header{letter-spacing:.035em}
+html[lang=en] footer{letter-spacing:.03em}
+html[lang=en] h1,html[lang=en] h2{letter-spacing:-.01em}
