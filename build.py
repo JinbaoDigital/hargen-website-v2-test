@@ -60,7 +60,7 @@ def home():
     intro=''.join(f'<picture><source media="(max-aspect-ratio:4/5)" srcset="assets/intro{i}-m.webp"><img src="assets/intro{i}.webp" alt=""></picture>' for i in range(1,4))
     actions=lines([book,buy,clinic,flow])
     body=f'''<div class="sky"><div class="opening" aria-hidden="true">{intro}<div class="logo"><img class="he" src="assets/logo-he.svg" alt=""><img class="kou" src="assets/logo-kou.svg" alt=""><b></b></div></div>
-    <div class="wrap"><div class="slogan"><h1>{t('和而微变~Change begins within')}</h1><p>{t('为您提供有效的健康解决方案~Health solutions that work for you')}</p></div>
+    <div class="wrap"><div class="slogan"><h1>{t('和而微变~Change begins within')}</h1><p>{t('为您提供专业可靠的健康解决方案~Health solutions that work for you')}</p></div>
     <div class="lead"><div><h2>{t('医用级肠菌移植，在深圳制备~Medical-grade FMT, prepared in Shenzhen')}</h2><p>{t('菌液与活菌胶囊，供医疗机构使用。<br>供体经 268 项医学检查，<br>每批次测序质控，−80°C 冷链。~FMT liquid and capsules for medical institutions.<br>Each donor undergoes 268 medical checks.<br>We sequence every batch and maintain a −80°C cold chain.')}</p></div><div class="actions">{actions}</div></div></div></div>'''
     stats=[('268','项供体医学检查~donor checks'),('13','份供体评估问卷~questionnaires'),('7','项专利~patent applications'),('−80<span>°C</span>','储存与冷链~storage and transport'),('30','天治疗后复检~days to follow-up')]
     body+='<div class="stats"><div class="wrap">'+''.join(f'<div><strong>{v}</strong>{t(l)}</div>' for v,l in stats)+'</div></div>'
@@ -123,7 +123,7 @@ def care():
     page('care','照护流程~Our care',body,3)
 
 def about():
-    body=section('和隽生物成立于深圳，<br>专注肠道微生态与肠菌移植，<br>制备标准化、<br class="m">可追溯的医用级产品。<br><br>和而微变，<br>为您提供有效的健康解决方案。~Founded in Shenzhen, Hargen Biotech specialises in the gut microbiome and faecal microbiota transplantation (FMT). We make standardised, traceable products for clinical use.<br><br>Change begins within.<br>Health solutions that work for you.','', 'story','grey')
+    body=section('和隽生物成立于深圳，<br>专注肠道微生态与肠菌移植，<br>制备标准化、<br class="m">可追溯的医用级产品。<br><br>和而微变，<br>为您提供专业可靠的健康解决方案。~Founded in Shenzhen, Hargen Biotech specialises in the gut microbiome and faecal microbiota transplantation (FMT). We make standardised, traceable products for clinical use.<br><br>Change begins within.<br>Health solutions that work for you.','', 'story','grey')
     body+=section('理念~Our principles',grid([
     ('','按医疗技术规范制备~Clinical standards','制备、质控与储运按医疗技术规范<br class="d">执行，每批次有记录。~We follow clinical standards for preparation, quality control, storage and transport, and keep records for every batch.',''),
     ('','供体来自本土人群~Local donors','供体库在本土招募与筛选，<br class="d">菌群背景与受者更接近。~We recruit and screen local donors so that donors and recipients are more likely to have similar gut microbiomes.',''),
