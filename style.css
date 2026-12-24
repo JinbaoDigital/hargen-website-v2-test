@@ -37,7 +37,7 @@ nav a:hover,footer a:hover{color:white;text-decoration:underline;text-underline-
 .hero img{position:absolute;inset:0;height:100%;object-fit:cover;animation:focus 2s ease-in-out}
 .hero .wrap,.slogan{padding-top:15vw}
 @keyframes focus{from{filter:blur(3vw);transform:scale(1.15)}to{filter:none;transform:none}}
-.sky{background:linear-gradient(#91b3bf 0 21%,#fff 100%);position:relative}
+.sky{background:linear-gradient(#346375,#fff);position:relative}
 .slogan{height:57.2vw}
 .slogan p{font-size:3.05vw;margin-top:1.7vw}
 .lead{color:var(--ink);align-items:start;padding-bottom:6.8vw}
@@ -321,7 +321,7 @@ nav,html[lang=en] nav{width:auto;justify-content:flex-end;gap:4.11vw}
 nav .line{margin-left:-2.19vw;padding:0 .94vw}
 .line{padding:.6em 1.2em .6em 1.64vw}
 .hero .wrap,.slogan{padding-top:15.26vw}
-.slogan{height:56.84vw}
+.slogan{height:47.08vw}
 .slogan p{font-size:3.125vw;margin-top:1.67vw}
 .lead{padding-bottom:7.27vw}
 .lead h2{font-size:3.125vw;margin-bottom:2.1vw}
