@@ -60,7 +60,7 @@ def home():
     intro=''.join(f'<picture><source media="(max-aspect-ratio:4/5)" srcset="assets/intro{i}-m.webp"><img src="assets/intro{i}.webp" alt=""></picture>' for i in range(1,4))
     actions=lines([book,buy,clinic,flow])
     body=f'''<div class="sky"><div class="opening" aria-hidden="true">{intro}<div class="logo"><img class="he" src="assets/logo-he.svg" alt=""><img class="kou" src="assets/logo-kou.svg" alt=""><b></b></div></div>
-    <div class="wrap"><div class="slogan"><h1>{t('和而微变~Change begins within')}</h1><p>{t('为您提供专业可靠的健康解决方案~Health solutions that work for you')}</p></div>
+    <div class="wrap"><div class="slogan"><h1>{t('和而微变~Change begins within')}</h1><p>{t('为您提供专业可靠的健康解决方案~Professional, reliable health solutions')}</p></div>
     <div class="lead"><div><h2>{t('医用级肠菌移植，在深圳制备~Medical-grade FMT, prepared in Shenzhen')}</h2><p>{t('菌液与活菌胶囊，供医疗机构使用。<br>供体经 268 项医学检查，<br>每批次测序质控，−80°C 冷链。~FMT liquid and capsules for medical institutions.<br>Each donor undergoes 268 medical checks.<br>We sequence every batch and maintain a −80°C cold chain.')}</p></div><div class="actions">{actions}</div></div></div></div>'''
     stats=[('268','项供体医学检查~donor checks'),('13','份供体评估问卷~questionnaires'),('7','项专利~patent applications'),('−80<span>°C</span>','储存与冷链~storage and transport'),('30','天治疗后复检~days to follow-up')]
     body+='<div class="stats"><div class="wrap">'+''.join(f'<div><strong>{v}</strong>{t(l)}</div>' for v,l in stats)+'</div></div>'
@@ -93,13 +93,13 @@ def science():
     body='<section class="wrap methods" id="methods">'+''.join(f'<div><h2>{t(a)}</h2><strong>{v}</strong><h3>{t(l)}</h3>{t(b)}</div>' for a,v,l,b in methods)+'</section>'
     tech=[('益生菌~Probiotics','补充特定活菌株~Add selected live strains'),('益生元~Prebiotics','为原有菌群提供底物~Provide nutrients for existing gut microbes'),('食药同源~Dietary approaches','通过饮食成分调节~Modify the microbiome through diet'),('抗生素~Antibiotics','清除特定菌群~Eliminate specific microbes'),('肠菌移植 FMT~FMT','整体重建菌群生态~Rebuild the microbial ecosystem'),('噬菌体鸡尾酒疗法~Phage cocktails','靶向清除特定细菌~Target specific bacteria')]
     history=[('公元 4 世纪~4th century','葛洪《肘后备急方》记载以粪清治疗食物中毒与腹泻。~In his Handbook of Prescriptions for Emergencies, Ge Hong describes the use of filtered stool liquid for food poisoning and diarrhoea.'),('1590','李时珍《本草纲目》记载粪水或发酵粪便治疗二十余种适应症。~In the Compendium of Materia Medica, Li Shizhen describes liquid and fermented stool preparations for more than twenty conditions.'),('1958','Eiseman 等首次将粪菌灌肠用于重度伪膜性肠炎。~Eiseman and colleagues first report the use of faecal enemas for severe pseudomembranous colitis.'),('2013','FMT 写入美国复发性艰难梭菌感染治疗指南。~US guidelines include FMT for recurrent C. difficile infection.'),('2022','《菌群移植标准化方法学的建立与临床应用中国专家共识》发表。~Chinese experts publish a consensus on standardisation and clinical use.'),('2023','纳入《全国医疗服务项目技术规范》。~FMT is included in national medical service specifications in China.'),('2026','国务院第 818 号令施行，常规 FMT 按成熟医疗技术管理。~State Council Order No. 818 takes effect. Routine FMT is regulated as an established medical technology.')]
-    body+=section('肠道移植的由来~The history of FMT','<h3>'+t('调节肠道菌群的主要技术~Ways to modify the gut microbiome')+'</h3>'+table(tech)+'<h3>'+t('从古代医典到医疗技术规范~From early texts to clinical standards')+'</h3>'+table(history),'history')
+    body+=section('肠菌移植的由来~The history of FMT','<h3>'+t('调节肠道菌群的主要技术~Ways to modify the gut microbiome')+'</h3>'+table(tech)+'<h3>'+t('从古代医典到医疗技术规范~From early texts to clinical standards')+'</h3>'+table(history),'history')
     page('science','科研方法~Research',body,1)
 
 def products():
     cards=''
     for i in range(1,8):
-        name=t(['肠道移植菌液套装~FMT liquid kit','肠道移植活菌胶囊~FMT capsules','肠道移植活菌胶囊~FMT capsules'][(i-1)//3])
+        name=t(['肠菌移植菌液套装~FMT liquid kit','肠菌移植活菌胶囊~FMT capsules','肠菌移植活菌胶囊~FMT capsules'][(i-1)//3])
         grade=t(['基础款~Basic','标准款~Standard','定制款~Custom'][(i-1)%3 if i<7 else 2])
         category=t('医用端~Clinical use' if i<7 else '市场端~Consumer')
         ident='id="market"' if i==7 else ''
@@ -123,7 +123,7 @@ def care():
     page('care','照护流程~Our care',body,3)
 
 def about():
-    body=section('和隽生物成立于深圳，<br>专注肠道微生态与肠菌移植，<br>制备标准化、<br class="m">可追溯的医用级产品。<br><br>和而微变，<br>为您提供专业可靠的健康解决方案。~Founded in Shenzhen, Hargen Biotech specialises in the gut microbiome and faecal microbiota transplantation (FMT). We make standardised, traceable products for clinical use.<br><br>Change begins within.<br>Health solutions that work for you.','', 'story','grey')
+    body=section('和隽生物成立于深圳，<br>专注肠道微生态与肠菌移植，<br>制备标准化、<br class="m">可追溯的医用级产品。<br><br>和而微变，<br>为您提供专业可靠的<br class="m">健康解决方案。~Founded in Shenzhen, Hargen Biotech specialises in the gut microbiome and faecal microbiota transplantation (FMT). We make standardised, traceable products for<br class="m"> clinical use.<br><br>Change begins within.<br>Professional, reliable<br class="m"> health solutions.','', 'story','grey')
     body+=section('理念~Our principles',grid([
     ('','按医疗技术规范制备~Clinical standards','制备、质控与储运按医疗技术规范<br class="d">执行，每批次有记录。~We follow clinical standards for preparation, quality control, storage and transport, and keep records for every batch.',''),
     ('','供体来自本土人群~Local donors','供体库在本土招募与筛选，<br class="d">菌群背景与受者更接近。~We recruit and screen local donors so that donors and recipients are more likely to have similar gut microbiomes.',''),
